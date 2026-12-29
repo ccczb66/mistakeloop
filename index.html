@@ -1,1 +1,116 @@
-PLACEHOLDER_HTML
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MistakeLoop — 错题本 + 间隔重复 + 费曼复习</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+</head>
+<body>
+  <header>
+    <div class="logo">📚 MistakeLoop</div>
+    <nav>
+      <button id="nav-dashboard" class="nav-btn active">仪表盘</button>
+      <button id="nav-review" class="nav-btn">复习</button>
+      <button id="nav-add" class="nav-btn">添加错题</button>
+      <button id="nav-library" class="nav-btn">错题库</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- Dashboard -->
+    <section id="view-dashboard" class="view active">
+      <h1>今日复习</h1>
+      <div class="stats">
+        <div class="stat-card"><span id="due-count">0</span> 待复习</div>
+        <div class="stat-card"><span id="total-count">0</span> 总错题</div>
+        <div class="stat-card"><span id="streak">0</span> 连续天数</div>
+      </div>
+      <div id="due-list" class="card-list"></div>
+      <button id="start-review" class="primary-btn">开始复习</button>
+    </section>
+
+    <!-- Review -->
+    <section id="view-review" class="view">
+      <div id="review-empty" class="empty-state">今天没有待复习的错题 🎉</div>
+      <div id="review-card" class="hidden">
+        <div class="progress"><span id="review-progress">1 / 5</span></div>
+        <h2 id="review-title"></h2>
+        <div class="meta"><span id="review-subject"></span> · <span id="review-tags"></span></div>
+        
+        <div class="feynman-section">
+          <h3>费曼复习：用最简单的话解释这个概念</h3>
+          <p class="hint">假装在给一个聪明的12岁学生讲解。不要看笔记，写下来你现在能解释的内容。</p>
+          <textarea id="feynman-explain" rows="6" placeholder="开始写你的解释..."></textarea>
+          <button id="mark-gaps" class="secondary-btn">标记知识盲点</button>
+          <div id="gaps-area" class="hidden">
+            <label>发现的盲点 / 需要查的地方：</label>
+            <textarea id="gaps-notes" rows="3" placeholder="记录你不确定的地方..."></textarea>
+            <button id="refine-btn" class="secondary-btn">简化并完善解释</button>
+          </div>
+          <div id="refined-area" class="hidden">
+            <label>完善后的解释（可选）：</label>
+            <textarea id="refined-explain" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="original-notes">
+          <details>
+            <summary>查看原始笔记 / 错题内容</summary>
+            <pre id="review-notes"></pre>
+          </details>
+        </div>
+
+        <div class="grade-section">
+          <h3>你记住了吗？</h3>
+          <div class="grade-buttons">
+            <button data-q="1" class="grade-btn again">Again<br><small>完全忘了</small></button>
+            <button data-q="2" class="grade-btn hard">Hard<br><small>很吃力</small></button>
+            <button data-q="4" class="grade-btn good">Good<br><small>想起来了</small></button>
+            <button data-q="5" class="grade-btn easy">Easy<br><small>很轻松</small></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add -->
+    <section id="view-add" class="view">
+      <h1>添加新错题 / 概念</h1>
+      <form id="add-form">
+        <label>标题 / 概念名称 *</label>
+        <input type="text" id="add-title" required placeholder="例如：牛顿第二定律的应用">
+
+        <label>学科 / 分类</label>
+        <input type="text" id="add-subject" placeholder="数学、物理、英语...">
+
+        <label>标签（用逗号分隔）</label>
+        <input type="text" id="add-tags" placeholder="力学, 错题, 公式">
+
+        <label>错题内容 / 原始笔记 *</label>
+        <textarea id="add-notes" rows="8" required placeholder="把你做错的题目、错误原因、正确思路记下来..."></textarea>
+
+        <button type="submit" class="primary-btn">保存到错题本</button>
+      </form>
+    </section>
+
+    <!-- Library -->
+    <section id="view-library" class="view">
+      <h1>错题库</h1>
+      <div class="toolbar">
+        <input type="search" id="search-lib" placeholder="搜索标题、学科、标签...">
+        <button id="export-btn" class="secondary-btn">导出 JSON</button>
+        <button id="import-btn" class="secondary-btn">导入 JSON</button>
+        <input type="file" id="import-file" accept=".json" class="hidden">
+      </div>
+      <div id="library-list" class="card-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>MistakeLoop · 离线错题本 · 基于 SM-2 间隔重复 + 费曼技巧 · 数据保存在本地浏览器</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
